@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenith Fitness Lead Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Gym enquiries</p>
+        <h1>Zenith Fitness Lead Manager</h1>
+      </div>
+      <button class="icon-button" id="refreshBtn" type="button" aria-label="Refresh leads" title="Refresh leads">
+        <span aria-hidden="true">R</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <section class="notice" id="notice" role="status" aria-live="polite"></section>
+
+    <section class="stats-grid" aria-label="Lead stats">
+      <article class="stat-card">
+        <span>Yesterday</span>
+        <strong id="statYesterday">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Today</span>
+        <strong id="statToday">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Tomorrow</span>
+        <strong id="statTomorrow">0</strong>
+      </article>
+      <article class="stat-card alert">
+        <span>Overdue</span>
+        <strong id="statOverdue">0</strong>
+      </article>
+      <article class="stat-card success">
+        <span>Admission Done</span>
+        <strong id="statAdmissionDone">0</strong>
+      </article>
+      <article class="stat-card info">
+        <span>Trial Done</span>
+        <strong id="statTrialDone">0</strong>
+      </article>
+    </section>
+
+    <section class="filters" aria-label="Lead filters">
+      <button class="filter-btn active" type="button" data-filter="Today">Today</button>
+      <button class="filter-btn" type="button" data-filter="Yesterday">Yesterday</button>
+      <button class="filter-btn" type="button" data-filter="Tomorrow">Tomorrow</button>
+      <button class="filter-btn" type="button" data-filter="Overdue">Overdue</button>
+      <button class="filter-btn" type="button" data-filter="All Pending">All Pending</button>
+      <button class="filter-btn" type="button" data-filter="Trial Done">Trial Done</button>
+    </section>
+
+    <section class="date-filter" aria-label="Follow-up date filter">
+      <label for="dateFilterInput">Follow-up date</label>
+      <div class="date-filter-row">
+        <input id="dateFilterInput" type="date">
+        <button class="secondary-btn compact" id="clearDateFilterBtn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="list-header">
+      <div>
+        <p class="eyebrow">Showing</p>
+        <h2 id="filterTitle">Today</h2>
+      </div>
+      <span id="leadCount" class="lead-count">0 leads</span>
+    </section>
+
+    <section id="loadingState" class="state-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading leads...</p>
+    </section>
+
+    <section id="emptyState" class="state-card hidden">
+      <p>No leads found for this filter.</p>
+    </section>
+
+    <section id="leadList" class="lead-list" aria-live="polite"></section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="updateForm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Update lead</p>
+          <h2 id="modalTitle">Lead status</h2>
+        </div>
+        <button class="icon-button light" id="closeModalBtn" type="button" aria-label="Close update modal">x</button>
+      </div>
+
+      <input type="hidden" id="rowNumber">
+
+      <label for="statusInput">Status</label>
+      <select id="statusInput" required>
+        <option>Pending</option>
+        <option>Call Done</option>
+        <option>WhatsApp Sent</option>
+        <option>Trial Done</option>
+        <option>Admission Done</option>
+        <option>Call Later</option>
+        <option>Not Interested</option>
+        <option>Wrong Number</option>
+      </select>
+
+      <label for="nextFollowUpDateInput">Next Follow-up Date</label>
+      <input id="nextFollowUpDateInput" type="date">
+
+      <label for="remarkInput">Remark</label>
+      <textarea id="remarkInput" rows="4" placeholder="Add latest conversation notes"></textarea>
+
+      <div class="modal-actions">
+        <button class="secondary-btn" id="cancelModalBtn" type="button">Cancel</button>
+        <button class="primary-btn" id="saveBtn" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
